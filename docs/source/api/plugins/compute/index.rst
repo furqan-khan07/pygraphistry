@@ -12,4 +12,5 @@ PyGraphistry supports a variety of frameworks for graph tasks like analytics and
    Gephi (GEXF) <gexf>
    graphviz
    igraph
+   graphblas
    networkx
