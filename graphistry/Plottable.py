@@ -734,7 +734,8 @@ class Plottable(Protocol):
         self, alg: str = 'pagerank', out_col: Optional[str] = None,
         directed: bool = True, damping: float = 0.85, max_iter: int = 100,
         tol: float = 1e-6,
-        weights: Optional[Union[str, Sequence[float], 'NDArray[np.float64]', pd.Series]] = None
+        weights: Optional[Union[str, Sequence[float], 'NDArray[np.float64]', pd.Series]] = None,
+        params: Optional[Mapping[str, Union[str, int, float, Sequence[float], 'NDArray[np.float64]', pd.Series]]] = None
     ) -> 'Plottable':
         ...
 
@@ -766,7 +767,7 @@ class Plottable(Protocol):
         ...
 
     def compute_pagerank(
-        self, backend: str = 'auto', engine: str = 'auto', out_col: Optional[str] = None,
+        self, backend: str = 'auto', engine: EngineAbstractType = 'auto', out_col: Optional[str] = None,
         directed: bool = True, damping: float = 0.85, max_iter: int = 100,
         tol: float = 1e-6,
         weights: Optional[Union[str, Sequence[float], 'NDArray[np.float64]', pd.Series]] = None,
