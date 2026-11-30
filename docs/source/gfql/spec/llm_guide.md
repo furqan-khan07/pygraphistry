@@ -283,6 +283,16 @@ Bindings may themselves be ``Let`` (nested let). Scope follows lexical rules:
 {"type": "Call", "function": "compute_scipy", "params": {"alg": "pagerank", "directed": false}}
 ```
 
+**NetworKit PageRank:** `call('compute_networkit', {'alg': 'pagerank', 'directed': false})`
+```json
+{"type": "Call", "function": "compute_networkit", "params": {"alg": "pagerank", "directed": false}}
+```
+
+**Backend-neutral PageRank:** `call('compute_pagerank', {'backend': 'scipy'})`
+```json
+{"type": "Call", "function": "compute_pagerank", "params": {"backend": "scipy"}}
+```
+
 **Betweenness Centrality:** `call('compute_cugraph', {'alg': 'betweenness_centrality', 'out_col': 'bc'})`
 ```json
 {"type": "Call", "function": "compute_cugraph", "params": {"alg": "betweenness_centrality", "out_col": "bc"}}
@@ -544,7 +554,7 @@ See [Quick Example](#quick-example-fraud-detection) for full JSON example.
 
 ## Call Functions
 
-**Algorithms:** `compute_cugraph` (pagerank, louvain, betweenness), `compute_igraph`, `compute_scipy` (pagerank), `get_degrees`, `get_indegrees`, `get_outdegrees`
+**Algorithms:** `compute_cugraph` (pagerank, louvain, betweenness), `compute_igraph`, `compute_scipy` (pagerank), `compute_networkit` (pagerank, betweenness, louvain, triangles), `compute_pagerank` (backend-neutral PageRank), `get_degrees`, `get_indegrees`, `get_outdegrees`
 
 **Transforms:** `hypergraph`, `umap`, `collapse`, `materialize_nodes`
 

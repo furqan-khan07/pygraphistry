@@ -37,6 +37,8 @@ CallMethodName = Literal[
     'compute_igraph',
     'compute_scipy',
     'compute_graphblas',
+    'compute_networkit',
+    'compute_pagerank',
     'circle_layout',
     'description',
     'drop_nodes',

@@ -630,6 +630,110 @@ The same options work through local Cypher. Bare procedures return node rows;
    YIELD nodeId, pagerank RETURN nodeId, pagerank
    CALL graphistry.scipy.pagerank.write({out_col: 'score'})
 
+compute_networkit
+~~~~~~~~~~~~~~~~~
+
+Run PageRank, betweenness, Louvain, or triangle counts with upstream NetworKit.
+Node results keep the input dataframe family, including Polars frames.
+
+.. list-table:: NetworKit parameters
+   :header-rows: 1
+   :widths: 20 28 52
+
+   * - Parameter
+     - Type and default
+     - Description
+   * - ``alg``
+     - string
+     - ``pagerank``, ``betweenness``, ``louvain``, or ``triangles``.
+   * - ``out_col``
+     - string, algorithm name
+     - Name for the output node column.
+   * - ``directed``
+     - boolean, ``True``
+     - Triangle counts require ``False``.
+   * - ``damping``
+     - float, ``0.85``
+     - PageRank damping factor from 0 through 1.
+   * - ``tol``
+     - float, ``1e-9``
+     - Positive PageRank convergence tolerance.
+   * - ``max_iter``
+     - positive integer or ``None``
+     - Optional PageRank iteration limit.
+   * - ``k`` / ``nSamples``
+     - positive integer, optional
+     - Use sampled betweenness instead of the exact algorithm.
+   * - ``normalized``
+     - boolean, ``False``
+     - Normalize betweenness scores.
+   * - ``weights``
+     - column name or sequence
+     - Optional non-negative edge weights for supported algorithms.
+
+Triangle counts use a simple undirected graph and ignore self-loops and
+parallel edges. Conversion aggregates parallel edge weights for other
+algorithms.
+
+.. code-block:: python
+
+   g.gfql([call("compute_networkit", {"alg": "pagerank", "directed": False})])
+   g.gfql([call("compute_networkit", {"alg": "betweenness", "params": {"k": 64}})])
+
+Local Cypher accepts the same options map:
+
+.. code-block:: cypher
+
+   CALL graphistry.networkit.pagerank({params: {damping: 0.85, max_iter: 100}})
+   YIELD nodeId, pagerank RETURN nodeId, pagerank
+   CALL graphistry.networkit.betweenness({params: {nSamples: 64, normalized: true}})
+   YIELD nodeId, betweenness RETURN nodeId, betweenness
+   CALL graphistry.networkit.triangles.write({directed: false})
+
+compute_pagerank
+~~~~~~~~~~~~~~~~
+
+Select a PageRank backend from the dataframe engine, or choose one with
+``backend``. GPU engines select cuGraph. CPU engines prefer GraphBLAS, SciPy,
+NetworKit, then igraph, skipping libraries that are not installed.
+
+.. list-table:: PageRank parameters
+   :header-rows: 1
+   :widths: 20 25 55
+
+   * - Parameter
+     - Type and default
+     - Description
+   * - ``backend``
+     - string, ``'auto'``
+     - ``cugraph``, ``graphblas``, ``scipy``, ``networkit``, or ``igraph``.
+   * - ``engine``
+     - string, ``'auto'``
+     - ``pandas``, ``polars``, ``cudf``, or ``polars-gpu``.
+   * - ``out_col``
+     - string, ``pagerank``
+     - Output node column.
+   * - ``directed``
+     - boolean, ``True``
+     - Whether PageRank follows edge direction.
+   * - ``damping``, ``max_iter``, ``tol``, ``weights``
+     - backend-dependent
+     - Common PageRank controls; ``params`` may override matching values.
+
+The output keeps the graph's dataframe family. The Python API and local Cypher
+share these options:
+
+.. code-block:: python
+
+   g.compute_pagerank(backend="scipy")
+   g.gfql([call("compute_pagerank", {"backend": "graphblas"})])
+
+.. code-block:: cypher
+
+   CALL graphistry.pagerank({backend: 'scipy'})
+   YIELD nodeId, pagerank RETURN nodeId, pagerank
+   CALL graphistry.pagerank.write({backend: 'graphblas', out_col: 'score'})
+
 get_degrees
 ~~~~~~~~~~~
 
