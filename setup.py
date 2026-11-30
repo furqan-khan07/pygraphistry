@@ -52,6 +52,7 @@ dev_extras = {
 
 base_extras_light = {
     'igraph': ['igraph'],
+    'networkit': ['networkit>=11.3,<12'],
     'networkx': ['networkx>=2.5,<4'],
     'gremlin': ['gremlinpython'],
     'bolt': ['neo4j', 'neotime'],
