@@ -31,6 +31,7 @@ from graphistry.client_session import (
 
 from .constants import SRC, DST, NODE
 from .plugins.igraph import to_igraph, from_igraph, compute_igraph, layout_igraph
+from .plugins.networkit import to_networkit, compute_networkit
 from .plugins.gexf import from_gexf, to_gexf
 from .plugins.graphviz import layout_graphviz, render_graphviz
 from .plugins.networkx import compute_networkx
@@ -2611,6 +2612,8 @@ class PlotterBase(Plottable):
     to_igraph = to_igraph
     compute_igraph = bridge_polars_graph(Engine.PANDAS, native_polars=True)(compute_igraph)
     layout_igraph = bridge_polars_graph(Engine.PANDAS, native_polars=True)(layout_igraph)
+    to_networkit = to_networkit
+    compute_networkit = bridge_polars_graph(Engine.PANDAS, native_polars=True)(compute_networkit)
 
 
     def pandas2igraph(self, edges: pd.DataFrame, directed: bool = True) -> Any:
