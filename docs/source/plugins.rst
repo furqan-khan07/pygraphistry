@@ -95,6 +95,7 @@ Graph layout and analytics
 * :ref:`igraph <igraph>`: CPU graph analytics and layouts
 * :ref:`networkit <networkit>`: CPU graph analytics with upstream NetworKit
 * :ref:`networkx <networkx>`: CPU graph analytics and layouts
+* :ref:`networkit <networkit>`: CPU graph analytics
 
 
 Tools

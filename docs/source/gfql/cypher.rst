@@ -475,6 +475,10 @@ Procedure And Multi-Branch Forms
   - ``CALL graphistry.igraph.pagerank() YIELD nodeId, pagerank RETURN nodeId``
   - ``CALL graphistry.cugraph.louvain()``
   - ``CALL graphistry.cugraph.edge_betweenness_centrality()``
+  - ``CALL graphistry.networkit.pagerank()`` / ``.write()``
+  - ``CALL graphistry.networkit.betweenness()`` / ``.write()``
+  - ``CALL graphistry.networkit.louvain()`` / ``.write()``
+  - ``CALL graphistry.networkit.triangles()`` / ``.write()``
 
 - Direct execution of standalone graph-preserving ``CALL graphistry.*.write()``
   procedures, including:
@@ -487,6 +491,10 @@ Procedure And Multi-Branch Forms
   - ``CALL graphistry.nx.edge_betweenness_centrality.write()``
   - ``CALL graphistry.nx.k_core.write()``
   - ``CALL graphistry.nx.pagerank.write()``
+  - ``CALL graphistry.networkit.pagerank.write()``
+  - ``CALL graphistry.networkit.betweenness.write()``
+  - ``CALL graphistry.networkit.louvain.write()``
+  - ``CALL graphistry.networkit.triangles.write()``
 
 - Bare procedures without ``.write()`` stay row-returning even when you omit
   ``YIELD ... RETURN ...``. For example, ``CALL graphistry.degree()`` projects
