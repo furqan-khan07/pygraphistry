@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, Dict, Literal, Mapping, Optional, Sequence, Tuple, Union, cast
 
-from graphistry.Engine import EngineAbstract, assign_columns, is_polars_df, resolve_engine
+from graphistry.Engine import EngineAbstract, is_polars_df, resolve_engine
 from graphistry.Plottable import Plottable
 from graphistry.compute.exceptions import ErrorCode, GFQLTypeError, GFQLValidationError
 from graphistry.compute.gfql.call.validation import validate_call_params
@@ -743,7 +743,7 @@ def _project_outputs(rows_df: DataFrameT, outputs: Tuple[ProcedureOutputColumn, 
         output.output_name: rows_df[output.source_name]
         for output in outputs
     }
-    return cast(DataFrameT, assign_columns(rows_df, projected)[[output.output_name for output in outputs]])
+    return cast(DataFrameT, rows_df.assign(**projected)[[output.output_name for output in outputs]])
 
 
 def _degree_rows(base_graph: Plottable) -> DataFrameT:
